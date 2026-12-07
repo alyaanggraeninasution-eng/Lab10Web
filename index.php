@@ -1,9 +1,9 @@
 <?php
-ob_start();
+session_start();
 
 require_once __DIR__ . "/class/Database.php";
 require_once __DIR__ . "/class/Form.php";
-session_start();
+require_once __DIR__ . "/class/auth.php";
 
 $path = $_SERVER["PATH_INFO"] ?? "/artikel/index";
 $segments = array_values(array_filter(explode("/", trim($path, "/"))));
@@ -11,18 +11,40 @@ $segments = array_values(array_filter(explode("/", trim($path, "/"))));
 $module = $segments[0] ?? "artikel";
 $page   = $segments[1] ?? "index";
 
-$routes = [
-    "artikel/index"  => __DIR__ . "/module/artikel/index.php",
-    "artikel/tambah" => __DIR__ . "/module/artikel/tambah.php",
-    "artikel/ubah"   => __DIR__ . "/module/artikel/ubah.php",
 
-    "barang/index"   => __DIR__ . "/module/barang/index.php",
-    "barang/tambah"  => __DIR__ . "/module/barang/tambah.php",
-    "barang/ubah"    => __DIR__ . "/module/barang/ubah.php",
-    "barang/hapus"   => __DIR__ . "/module/barang/hapus.php"
+$routes = [
+    "artikel/index"   => __DIR__ . "/module/artikel/index.php",
+    "artikel/tambah"  => __DIR__ . "/module/artikel/tambah.php",
+    "artikel/ubah"    => __DIR__ . "/module/artikel/ubah.php",
+
+    "barang/index"    => __DIR__ . "/module/barang/index.php",
+    "barang/tambah"   => __DIR__ . "/module/barang/tambah.php",
+    "barang/ubah"     => __DIR__ . "/module/barang/ubah.php",
+    "barang/hapus"    => __DIR__ . "/module/barang/hapus.php",
+
+    "auth/register"   => __DIR__ . "/module/auth/register.php",
+    "auth/login"      => __DIR__ . "/module/auth/login.php",
+    "auth/logout"     => __DIR__ . "/module/auth/logout.php",
+
+    "dashboard/index" => __DIR__ . "/module/dashboard/index.php"
 ];
 
+
 $routeKey = $module . "/" . $page;
+
+$protectedRoutes = [
+    "dashboard/index",
+    "artikel/tambah",
+    "artikel/ubah",
+    "barang/tambah",
+    "barang/ubah",
+    "barang/hapus"
+];
+
+if (in_array($routeKey, $protectedRoutes, true)) {
+    Auth::requireLogin();
+}
+
 include __DIR__ . "/template/header.php";
 
 if (isset($routes[$routeKey])) {
