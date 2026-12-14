@@ -4,10 +4,12 @@
         <a href="/lab10_php_oop/dashboard/index">Dashboard</a>
         <a href="/lab10_php_oop/artikel/index">Daftar Artikel</a>
         <a href="/lab10_php_oop/artikel/tambah">Tambah Artikel</a>
+        <a href="/lab10_php_oop/artikel/api-demo">Demo API Artikel</a>
         <a href="/lab10_php_oop/barang/index">Daftar Barang</a>
         <a href="/lab10_php_oop/barang/tambah">Tambah Barang</a>
         <a href="/lab10_php_oop/auth/logout">Logout</a>
     <?php else: ?>
+        <a href="/lab10_php_oop/artikel/api-demo">Demo API Artikel</a>
         <a href="/lab10_php_oop/auth/login">Login</a>
         <a href="/lab10_php_oop/auth/register">Registrasi</a>
     <?php endif; ?>

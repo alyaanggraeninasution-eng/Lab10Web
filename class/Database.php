@@ -1,4 +1,3 @@
-
 <?php
 class Database
 {
@@ -149,6 +148,59 @@ class Database
         return $stmt->execute();
     }
 
+
+    // ===== Praktikum 12: method artikel untuk REST API =====
+    // $conn bersifat protected, jadi endpoint API memakai method publik ini.
+
+    public function getAllArticles()
+    {
+        $result = $this->conn->query(
+            "SELECT id, judul, isi FROM artikel ORDER BY id DESC"
+        );
+        $rows = $result->fetch_all(MYSQLI_ASSOC);
+        foreach ($rows as &$row) {
+            $row["id"] = (int) $row["id"];
+        }
+        return $rows;
+    }
+
+    public function getArticleById($id)
+    {
+        $stmt = $this->conn->prepare(
+            "SELECT id, judul, isi FROM artikel WHERE id = ?"
+        );
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc() ?: null;
+    }
+
+    // Mengembalikan id baru, atau false jika gagal.
+    public function insertArticle($judul, $isi)
+    {
+        $stmt = $this->conn->prepare(
+            "INSERT INTO artikel (judul, isi) VALUES (?, ?)"
+        );
+        $stmt->bind_param("ss", $judul, $isi);
+        return $stmt->execute() ? $stmt->insert_id : false;
+    }
+
+    public function updateArticle($id, $judul, $isi)
+    {
+        $stmt = $this->conn->prepare(
+            "UPDATE artikel SET judul = ?, isi = ? WHERE id = ?"
+        );
+        $stmt->bind_param("ssi", $judul, $isi, $id);
+        return $stmt->execute();
+    }
+
+    // Mengembalikan jumlah baris yang terhapus, atau false jika gagal.
+    public function deleteArticle($id)
+    {
+        $stmt = $this->conn->prepare("DELETE FROM artikel WHERE id = ?");
+        $stmt->bind_param("i", $id);
+        return $stmt->execute() ? $stmt->affected_rows : false;
+    }
 
     public function close()
     {

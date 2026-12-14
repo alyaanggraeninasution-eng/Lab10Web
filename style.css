@@ -133,3 +133,15 @@ body {
         padding: 20px;
     }
 }
+
+/* Praktikum 12 - tampilan daftar artikel dari API */
+#daftar-artikel article {
+    background: #ffffff;
+    border: 1px solid #d5deea;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+}
+#daftar-artikel article h3 { margin: 0 0 6px; }
+#form-artikel textarea { width: 100%; min-height: 90px; }
+#pesan-api { font-weight: bold; }
